@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>俄罗斯方块</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <h1 class="title">俄罗斯方块</h1>
+
+    <div class="game-area">
+      <!-- 主棋盘 -->
+      <canvas id="board" width="300" height="600"></canvas>
+
+      <!-- 右侧面板 -->
+      <div class="side-panel">
+        <div class="panel-card">
+          <div class="panel-label">下一个</div>
+          <canvas id="next" width="120" height="120"></canvas>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-label">分数</div>
+          <div id="score" class="panel-value">0</div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-label">等级</div>
+          <div id="level" class="panel-value">1</div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-label">消行</div>
+          <div id="lines" class="panel-value">0</div>
+        </div>
+
+        <div class="btn-group">
+          <button id="startBtn" class="btn btn-primary">开始</button>
+          <button id="pauseBtn" class="btn btn-secondary" disabled>暂停</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 键盘说明 -->
+    <div class="controls-hint">
+      <span>← → 移动</span>
+      <span>↑ 旋转</span>
+      <span>↓ 加速</span>
+      <span>空格 直落</span>
+      <span>P 暂停</span>
+    </div>
+
+    <!-- 触摸说明（手机端） -->
+    <div class="touch-hint">
+      左/右滑 移动 &nbsp;·&nbsp; 上滑 旋转 &nbsp;·&nbsp; 下滑 直落
+    </div>
+  </div>
+
+  <!-- 游戏结束遮罩 -->
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <div id="overlayTitle" class="overlay-title">游戏结束</div>
+      <div id="overlayScore" class="overlay-score"></div>
+      <button id="overlayBtn" class="btn btn-primary">再来一局</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
